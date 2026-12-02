@@ -7,12 +7,12 @@ branding:
   color: gray-dark
 
 inputs:
-  deployment-api-url:
-    description: Base URL of the deployment API
+  deploy-api-url:
+    description: Base URL of the deploy API
     default: https://deploy.api.omegon.cloud/v1
 
-  deployment-api-key:
-    description: API key used to authenticate deployment requests
+  deploy-api-key:
+    description: API key used to authenticate deploy requests
     required: true
 
   image-tag:
@@ -59,11 +59,11 @@ runs:
           org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
           org.opencontainers.image.version=${{ inputs.image-tag }}
 
-    - name: Trigger deployment
+    - name: Trigger deploy
       shell: bash
       env:
-        DEPLOY_URL: ${{ inputs.deployment-api-url }}
-        DEPLOY_KEY: ${{ inputs.deployment-api-key }}
+        DEPLOY_URL: ${{ inputs.deploy-api-url }}
+        DEPLOY_KEY: ${{ inputs.deploy-api-key }}
         IMAGE_TAG: ${{ inputs.image-tag }}
       run: |
         curl --fail-with-body --silent --show-error \

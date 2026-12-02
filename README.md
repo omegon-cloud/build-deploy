@@ -30,17 +30,17 @@ jobs:
       - name: Build and deploy
         uses: omegon-cloud/build-deploy@v1
         with:
-          deployment-api-key: ${{ secrets.DEPLOYMENT_API_KEY }}
+          deploy-api-key: ${{ secrets.deploy_API_KEY }}
 ```
 
 ## Configuration
 
 | Input | Required | Default | Description |
 |---|---|---|---|
-| `deployment-api-key` | Yes | | API key for Omegon Cloud |
-| `deployment-api-url` | No | `https://deploy.api.omegon.cloud/v1` | Deployment API URL |
+| `deploy-api-key` | Yes | | API key for Omegon Cloud |
+| `deploy-api-url` | No | `https://deploy.api.omegon.cloud/v1` | deploy API URL |
 | `image-tag` | No | Git tag or commit SHA | Docker image tag |
-| `image-registry` | No | `ghcr.io/${{ github.repository }}` | Docker image repository |
+| `image-url` | No | `ghcr.io/${{ github.repository }}` | Docker image URL |
 | `registry-url` | No | `ghcr.io` | Container registry URL |
 | `registry-username` | No | `${{ github.repository_owner }}` | Container registry username |
 | `registry-password` | No | `${{ github.token }}` | Container registry password |
@@ -48,5 +48,5 @@ jobs:
 ## Requirements
 
 - A `Dockerfile` in the repository root.
-- An Omegon Cloud deployment API key stored as a GitHub Actions secret.
+- An Omegon Cloud deploy API key stored as a GitHub Actions secret.
 - GitHub Actions permissions to publish packages when using GitHub Container Registry.
