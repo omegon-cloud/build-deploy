@@ -19,9 +19,13 @@ inputs:
     description: Docker image tag. Defaults to the Git tag or commit SHA.
     default: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
 
-  image-registry:
+  image-url:
     description: Docker image registry and repository, without the tag
-    default: ghcr.io/${{ github.repository }}
+    default: ${{ inputs.registry-url }}/${{ github.repository }}
+
+  registry-url:
+    description: Docker registry URL
+    default: ghcr.io
 
   registry-username:
     description: Docker registry username
@@ -37,6 +41,7 @@ runs:
     - name: Sign in to Docker registry
       uses: docker/login-action@v4
       with:
+        registry: ${{ inputs.registry-url }}
         username: ${{ inputs.registry-username }}
         password: ${{ inputs.registry-password }}
 
@@ -47,7 +52,12 @@ runs:
       uses: docker/build-push-action@v7
       with:
         push: true
-        tags: ${{ inputs.image-registry }}:${{ inputs.image-tag }}
+        tags: ${{ inputs.image-url }}:${{ inputs.image-tag }}
+        labels: |
+          org.opencontainers.image.source=${{ github.repository }}
+          org.opencontainers.image.revision=${{ github.sha }}
+          org.opencontainers.image.created=${{ github.event.head_commit.timestamp }}
+          org.opencontainers.image.version=${{ inputs.image-tag }}
 
     - name: Trigger deployment
       shell: bash

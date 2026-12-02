@@ -41,6 +41,7 @@ jobs:
 | `deployment-api-url` | No | `https://deploy.api.omegon.cloud/v1` | Deployment API URL |
 | `image-tag` | No | Git tag or commit SHA | Docker image tag |
 | `image-registry` | No | `ghcr.io/${{ github.repository }}` | Docker image repository |
+| `registry-url` | No | `ghcr.io` | Container registry URL |
 | `registry-username` | No | `${{ github.repository_owner }}` | Container registry username |
 | `registry-password` | No | `${{ github.token }}` | Container registry password |
 
