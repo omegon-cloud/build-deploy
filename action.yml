@@ -1,10 +1,10 @@
-name: Build and deploy
+name: 'omegon cloud: Build and deploy'
 description: Build a Docker image and deploy to omegon cloud
 author: omegon-cloud
 
 branding:
   icon: upload-cloud
-  color: black
+  color: gray-dark
 
 inputs:
   deployment-api-url:
