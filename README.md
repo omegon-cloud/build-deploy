@@ -19,14 +19,12 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+
     permissions:
       contents: read
       packages: write
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
       - name: Build and deploy
         uses: omegon-cloud/build-deploy@v1
         with:
