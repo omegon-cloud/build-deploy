@@ -38,7 +38,7 @@ jobs:
 | `deploy-api-key` | Yes | | API key for Omegon Cloud |
 | `deploy-api-url` | No | `https://deploy.api.omegon.cloud/v1` | deploy API URL |
 | `image-tag` | No | Git tag or commit SHA | Docker image tag |
-| `image-url` | No | `ghcr.io/${{ github.repository }}` | Docker image URL |
+| `image-url` | No | `${{ inputs.registry-url }}/${{ github.repository }}` | Docker image URL |
 | `registry-url` | No | `ghcr.io` | Container registry URL |
 | `registry-username` | No | `${{ github.repository_owner }}` | Container registry username |
 | `registry-password` | No | `${{ github.token }}` | Container registry password |
