@@ -1,0 +1,62 @@
+name: Build and deploy
+description: Build a Docker image and deploy to omegon cloud
+author: omegon-cloud
+
+branding:
+  icon: upload-cloud
+  color: black
+
+inputs:
+  deployment-api-url:
+    description: Base URL of the deployment API
+    default: https://deploy.api.omegon.cloud/v1
+
+  deployment-api-key:
+    description: API key used to authenticate deployment requests
+    required: true
+
+  image-tag:
+    description: Docker image tag. Defaults to the Git tag or commit SHA.
+    default: ${{ github.ref_type == 'tag' && github.ref_name || github.sha }}
+
+  image-registry:
+    description: Docker image registry and repository, without the tag
+    default: ghcr.io/${{ github.repository }}
+
+  registry-username:
+    description: Docker registry username
+    default: ${{ github.repository_owner }}
+
+  registry-password:
+    description: Docker registry password or access token
+    default: ${{ github.token }}
+
+runs:
+  using: composite
+  steps:
+    - name: Sign in to Docker registry
+      uses: docker/login-action@v4
+      with:
+        username: ${{ inputs.registry-username }}
+        password: ${{ inputs.registry-password }}
+
+    - name: Set up Docker Buildx
+      uses: docker/setup-buildx-action@v4
+
+    - name: Build and push Docker image
+      uses: docker/build-push-action@v7
+      with:
+        push: true
+        tags: ${{ inputs.image-registry }}:${{ inputs.image-tag }}
+
+    - name: Trigger deployment
+      shell: bash
+      env:
+        DEPLOY_URL: ${{ inputs.deployment-api-url }}
+        DEPLOY_KEY: ${{ inputs.deployment-api-key }}
+        IMAGE_TAG: ${{ inputs.image-tag }}
+      run: |
+        curl --fail-with-body --silent --show-error \
+          --request POST "$DEPLOY_URL" \
+          --header "X-Api-Key: $DEPLOY_KEY" \
+          --json "{\"imageTag\":\"$IMAGE_TAG\"}"
