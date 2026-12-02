@@ -7,7 +7,7 @@ A GitHub Action to build and deploy Docker images to [omegon cloud](https://omeg
 Create a `.github/workflows/build_deploy.yml` file:
 
 ```yml
-name: Deploy
+name: Build and deploy
 
 on:
   push:
